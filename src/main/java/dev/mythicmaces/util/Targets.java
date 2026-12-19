@@ -7,6 +7,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Tameable;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.passive.MerchantEntity;
+import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -138,12 +139,20 @@ public final class Targets {
 
     public static void push(Entity e, Vec3d v) {
         e.addVelocity(v.x, v.y, v.z);
-        e.velocityDirty = true;
+        sync(e);
     }
 
     public static void setVel(Entity e, Vec3d v) {
         e.setVelocity(v);
+        sync(e);
+    }
+
+    /** A player's own game only moves them when the server sends the new velocity (vanilla's mace does the same). */
+    private static void sync(Entity e) {
         e.velocityDirty = true;
+        if (e instanceof ServerPlayerEntity sp && sp.networkHandler != null) {
+            sp.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(sp));
+        }
     }
 
     /** Push away from a point, with some lift. */

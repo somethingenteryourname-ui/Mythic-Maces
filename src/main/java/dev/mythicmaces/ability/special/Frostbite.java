@@ -98,9 +98,9 @@ public final class Frostbite implements MaceAbility {
             Fx.p(c.w(), ParticleTypes.SNOWFLAKE, from, 20, 0.3, 0.1);
             for (int i = -2; i <= 2; i++) {
                 Vec3d dir = Kit.yawed(c.look(), i * 0.13).normalize();
-                Bolt.of(c, from, dir.multiply(1.5))
+                Bolt.of(c, from, dir.multiply(1.15))
                         .life(30)
-                        .block(i % 2 == 0 ? BLUE : PACKED, 0.32f)
+                        .block(i % 2 == 0 ? BLUE : PACKED, 0.42f)
                         .spin(0.45f)
                         .radius(0.45)
                         .trail(pos -> {

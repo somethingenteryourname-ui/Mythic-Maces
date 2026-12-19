@@ -73,12 +73,16 @@ public final class Thunderlord implements MaceAbility {
         Vec3d cloud = center.add(0, 13, 0);
         Fx.sound(c.w(), center, SoundEvents.WEATHER_RAIN_ABOVE, 2.0f, 0.6f);
         Fx.sound(c.w(), c.eye(), SoundEvents.ITEM_TRIDENT_THUNDER, 1.0f, 1.4f);
-        Kit.orb(c, cloud, 0x2E3440, (float) (r * 1.6), 10, life - 20, 10);
-        Kit.vortex(c, cloud.add(0, -0.6, 0), 0x4A5A70, (float) (r * 2.4), new Quaternionf(), life, 0.12f);
+        Kit.vortex(c, cloud, 0x3A4150, (float) (r * 2.6), new Quaternionf(), life, 0.08f);
+        Kit.vortex(c, cloud.add(0, -0.4, 0), 0x596478, (float) (r * 2.1), new Quaternionf().rotationY(1.0f), life, -0.11f);
+        Kit.vortex(c, cloud.add(0, 0.4, 0), 0x2A2F3A, (float) (r * 1.7), new Quaternionf().rotationY(2.0f), life, 0.14f);
         Kit.rune(c, center, c.color(), (float) (r * 2.0), life);
         Scheduler.repeat(null, life, age -> {
-            Fx.p(c.w(), ParticleTypes.LARGE_SMOKE, cloud, 8, r * 0.7, 0.6, r * 0.7, 0.01);
-            if (age % 2 == 0) Fx.p(c.w(), ParticleTypes.CLOUD, cloud.add(0, -0.8, 0), 6, r * 0.6, 0.3, r * 0.6, 0.01);
+            Fx.p(c.w(), ParticleTypes.LARGE_SMOKE, cloud, 10, r * 0.75, 0.4, r * 0.75, 0.005);
+            Fx.p(c.w(), ParticleTypes.CLOUD, cloud.add(0, -0.6, 0), 8, r * 0.7, 0.25, r * 0.7, 0.005);
+            if (age % 3 == 0) Fx.p(c.w(), Fx.dust(0x3A4150, 3.0f), cloud, 12, r * 0.7, 0.4, r * 0.7, 0);
+            if (age % 7 == 0) Fx.arc(c.w(), Fx.dust(0xBFEFFF, 0.9f), cloud.add(Fx.rand(-r, r) * 0.6, -0.5, Fx.rand(-r, r) * 0.6),
+                    cloud.add(Fx.rand(-r, r) * 0.6, -0.5, Fx.rand(-r, r) * 0.6), 0.6, 6);
             Fx.p(c.w(), ParticleTypes.FALLING_WATER, cloud.add(0, -1, 0), 10, r * 0.6, 0.2, r * 0.6, 0);
             if (age % 10 != 5) return;
             List<LivingEntity> under = new ArrayList<>(Targets.cylinder(c, center, r, 3, 14));

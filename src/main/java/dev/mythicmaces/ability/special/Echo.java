@@ -35,12 +35,13 @@ public final class Echo implements MaceAbility {
         int steps = (int) Math.ceil(r);
         Scheduler.repeat(null, steps, step -> {
             double rr = step + 1.0;
-            int points = 5 + step * 2;
+            int points = 6 + step * 3;
             for (int i = 0; i < points; i++) {
                 double a = i * Math.PI * 2 / points + step * 0.3;
                 Vec3d at = g.add(Math.cos(a) * rr, 0.9, Math.sin(a) * rr);
-                Fx.p(c.w(), ParticleTypes.SONIC_BOOM, at, 1, 0, 0);
-                if (i % 2 == 0) Fx.p(c.w(), Fx.dust(c.color(), 1.4f), at.add(0, -0.6, 0), 1, 0.1, 0);
+                if (step % 2 == 0 && i % 3 == 0) Fx.p(c.w(), ParticleTypes.SONIC_BOOM, at, 1, 0, 0);
+                Fx.p(c.w(), Fx.dust(i % 2 == 0 ? c.color() : 0x3FF0E0, 1.4f), at.add(0, -0.5, 0), 1, 0.1, 0);
+                if (i % 4 == 0) Fx.p(c.w(), ParticleTypes.SCULK_SOUL, at.add(0, -0.4, 0), 1, 0.05, 0.02);
             }
             for (LivingEntity e : Targets.around(c, g.add(0, 1, 0), rr + 1.0)) {
                 if (!done.add(e.getId())) continue;

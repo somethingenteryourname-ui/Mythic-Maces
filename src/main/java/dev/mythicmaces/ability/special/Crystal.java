@@ -68,13 +68,13 @@ public final class Crystal implements MaceAbility {
         Powers.anim(c, Anim.SKY);
         Vec3d center = c.feet();
         int life = 120;
-        double r = 3.6;
+        double r = 5.2;
         Fx.sound(c.w(), center, SoundEvents.BLOCK_AMETHYST_BLOCK_RESONATE, 2.0f, 0.8f);
         Fx.sound(c.w(), center, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.0f, 1.6f);
         Kit.effect(c, c.p(), StatusEffects.RESISTANCE, life, 2);
         Kit.effect(c, c.p(), StatusEffects.ABSORPTION, life, 1);
-        Kit.rune(c, center, c.color(), 8.5f, life);
-        int n = 12;
+        Kit.rune(c, center, c.color(), 11.5f, life);
+        int n = 16;
         for (int i = 0; i < n; i++) {
             double a = i * Math.PI * 2 / n;
             Vec3d out = new Vec3d(Math.cos(a), 0, Math.sin(a));

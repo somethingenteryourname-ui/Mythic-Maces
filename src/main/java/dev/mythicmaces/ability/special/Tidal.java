@@ -25,7 +25,8 @@ import java.util.Set;
 /** Tidal Mace: Tidal Wave (smash) and Riptide Rush (right-click). */
 public final class Tidal implements MaceAbility {
 
-    private static final BlockState WATER = Blocks.WATER.getDefaultState();
+    private static final BlockState WATER = Blocks.LIGHT_BLUE_STAINED_GLASS.getDefaultState();
+    private static final BlockState DEEP = Blocks.BLUE_STAINED_GLASS.getDefaultState();
 
     @Override
     public void smash(Ctx c, Vec3d g, LivingEntity target, double heft) {
@@ -62,7 +63,7 @@ public final class Tidal implements MaceAbility {
 
     /** One piece of the wave: water rises out of the ground and splashes back down. */
     private static void crest(Ctx c, Vec3d at, Vec3d out, double height) {
-        DisplayEntity.BlockDisplayEntity d = Vfx.block(c.w(), at, WATER, 0.01f, 14);
+        DisplayEntity.BlockDisplayEntity d = Vfx.block(c.w(), at, Fx.random().nextInt(3) == 0 ? DEEP : WATER, 0.01f, 14);
         if (d == null) return;
         float yaw = (float) Math.atan2(out.x, out.z);
         Quaternionf rot = new Quaternionf().rotationY(yaw);

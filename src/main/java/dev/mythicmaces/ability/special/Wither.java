@@ -32,7 +32,7 @@ public final class Wither implements MaceAbility {
         Fx.sound(c.w(), g, SoundEvents.PARTICLE_SOUL_ESCAPE, 2.0f, 0.6f);
         Fx.shake(c.w(), g, (float) (1.0 + heft * 0.8), 20);
         Kit.flare(c, g.add(0, 0.8, 0), 0x6A6472, (float) (3 + heft), 2, 2, 7);
-        Kit.ring(c, g, 0x2A2630, r, 7);
+        Kit.ring(c, g, 0x5FC8E8, r, 7);
         Fx.burst(c.w(), Fx.dust(0x1B181F, 2.0f), g.add(0, 0.6, 0), 50, 0.5);
         Fx.burst(c.w(), ParticleTypes.SOUL, g.add(0, 0.6, 0), 20, 0.2);
         List<LivingEntity> hit = Kit.blast(c, g, r, dmg, 0.4, 0.2, target, e -> Kit.effect(c, e, StatusEffects.WITHER, 120, 1));

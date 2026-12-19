@@ -111,7 +111,10 @@ public final class Fx {
     private static boolean nearEyes(ServerWorld w, Vec3d at, double margin) {
         double m2 = margin * margin;
         for (ServerPlayerEntity pl : w.getPlayers()) {
-            if (pl.getEyePos().squaredDistanceTo(at) < m2) return true;
+            Vec3d eye = pl.getEyePos();
+            if (eye.squaredDistanceTo(at) < m2) return true;
+            // the third person camera floats about 4 blocks behind the head
+            if (eye.subtract(pl.getRotationVector().multiply(4.0)).squaredDistanceTo(at) < m2 * 0.8) return true;
         }
         return false;
     }
@@ -133,8 +136,9 @@ public final class Fx {
     /** How far from a camera a particle must be: big puffs need a lot more room. */
     private static double clearance(ParticleEffect e) {
         if (e == ParticleTypes.EXPLOSION || e == ParticleTypes.EXPLOSION_EMITTER) return 6.0;
+        if (e == ParticleTypes.SONIC_BOOM) return 5.0;
         if (e == ParticleTypes.CLOUD || e == ParticleTypes.LARGE_SMOKE || e == ParticleTypes.POOF
-                || e == ParticleTypes.SONIC_BOOM || e == ParticleTypes.GUST_EMITTER_LARGE) return 3.0;
+                || e == ParticleTypes.GUST_EMITTER_LARGE) return 3.0;
         return EYE_CLEAR;
     }
 

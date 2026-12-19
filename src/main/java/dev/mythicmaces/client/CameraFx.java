@@ -1,6 +1,7 @@
 package dev.mythicmaces.client;
 
 import dev.mythicmaces.Config;
+import net.minecraft.util.math.Vec3d;
 
 /** Camera shake for big impacts and a small pitch kick on heavy swings. Applied in {@code CameraMixin}. */
 public final class CameraFx {
@@ -13,7 +14,23 @@ public final class CameraFx {
     private static long kickStart;
     private static final long KICK_MS = 380;
 
+    /** Only set by the automated visual test: films from a fixed spot instead of from the player. */
+    public static volatile Vec3d directorPos;
+    public static float directorYaw, directorPitch;
+
     private CameraFx() {
+    }
+
+    public static void director(Vec3d pos, Vec3d lookAt) {
+        if (pos == null || lookAt == null) {
+            directorPos = null;
+            return;
+        }
+        Vec3d d = lookAt.subtract(pos);
+        double h = Math.sqrt(d.x * d.x + d.z * d.z);
+        directorYaw = (float) (Math.toDegrees(Math.atan2(d.z, d.x)) - 90.0);
+        directorPitch = (float) -Math.toDegrees(Math.atan2(d.y, h));
+        directorPos = pos;
     }
 
     public static void start(float s, int ticks, float pitchKick) {

@@ -28,7 +28,7 @@ public final class Gravity implements MaceAbility {
         Fx.sound(c.w(), g, SoundEvents.ENTITY_SHULKER_SHOOT, 1.4f, 0.5f);
         Fx.shake(c.w(), g, (float) (1.0 + heft * 0.8), 20);
         Kit.ring(c, g, c.color(), r, 7);
-        Kit.rune(c, g, c.color(), (float) (r * 2.0), 34);
+        Kit.rune(c, g, c.color(), (float) (r * 1.15), 34);
         Kit.flare(c, g.add(0, 0.6, 0), c.accent(), (float) (2.5 + heft), 2, 2, 6);
         List<LivingEntity> lifted = new ArrayList<>(Targets.around(c, g.add(0, 1, 0), r));
         // up they go...

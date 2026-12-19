@@ -46,23 +46,29 @@ public final class MaceHud {
         int rows = t.hasUltimate() ? 4 : 3;
         int sw = ctx.getScaledWindowWidth();
         int sh = ctx.getScaledWindowHeight();
+        String use = "[RClick] " + t.useName;
+        String ult = "[Sneak+RClick] " + t.ultName;
+        int w = Math.max(tr.getWidth(main.getName()), tr.getWidth("Smash: " + t.smashName)) + 8;
+        w = Math.max(w, tr.getWidth(use) + 40);
+        if (t.hasUltimate()) w = Math.max(w, tr.getWidth(ult) + 40);
+        w = Math.max(w, 120);
         int x = sw / 2 + 98;
         int rowH = 11;
-        int w = 150;
         int y = sh - rows * rowH - 4;
         if (x + w > sw - 2) {
             // narrow window: put the panel in the top left instead
             x = 4;
             y = 4;
         }
+        w = Math.min(w, sw - x - 4);
         int col = 0xFF000000 | t.color;
         ctx.fill(x - 2, y - 2, x + w, y + rows * rowH, 0x88000000);
         ctx.fill(x - 2, y - 2, x, y + rows * rowH, col);
         // the mace's name and its smash ability
         ctx.drawText(tr, main.getName(), x + 3, y + 1, 0xFFFFFFFF, true);
         ctx.drawText(tr, Text.literal("Smash: " + t.smashName), x + 3, y + rowH + 1, 0xFFDDDDDD, true);
-        row(ctx, tr, x, y + 2 * rowH, w, "[RClick] " + t.useName, t.ordinal() * 2, col);
-        if (t.hasUltimate()) row(ctx, tr, x, y + 3 * rowH, w, "[Sneak+RClick] " + t.ultName, t.ordinal() * 2 + 1, 0xFFFFD24A);
+        row(ctx, tr, x, y + 2 * rowH, w, use, t.ordinal() * 2, col);
+        if (t.hasUltimate()) row(ctx, tr, x, y + 3 * rowH, w, ult, t.ordinal() * 2 + 1, 0xFFFFD24A);
     }
 
     private static void row(DrawContext ctx, TextRenderer tr, int x, int ry, int w, String label, int slot, int col) {

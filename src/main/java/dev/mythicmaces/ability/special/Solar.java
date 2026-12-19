@@ -56,8 +56,8 @@ public final class Solar implements MaceAbility {
         Fx.sound(c.w(), at, SoundEvents.BLOCK_BEACON_ACTIVATE, 2.0f, 0.9f);
         Fx.sound(c.w(), c.eye(), SoundEvents.BLOCK_BEACON_POWER_SELECT, 1.0f, 1.4f);
         Kit.rune(c, at, c.color(), (float) (r * 2.6), life + 4);
-        Kit.beam(c, at, 0xFFE9A0, (float) (r * 1.4), 42f, 4, life - 8, 6);
-        Kit.beam(c, at, 0xFFFFFF, (float) (r * 0.55), 42f, 4, life - 8, 6);
+        Kit.beam(c, at, 0xFFB81A, (float) (r * 1.5), 42f, 4, life - 8, 6);
+        Kit.beam(c, at, 0xFFE27A, (float) (r * 0.45), 42f, 4, life - 8, 6);
         Kit.flare(c, at.add(0, 0.6, 0), 0xFFF6CC, (float) (r * 2.2), 4, life - 10, 6);
         Kit.zone(c, at, r, 40, life, 5, e -> {
             Targets.hit(c, e, (Targets.undead(e) ? 6f : 3f) * c.power());

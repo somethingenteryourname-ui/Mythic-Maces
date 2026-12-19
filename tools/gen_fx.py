@@ -58,8 +58,8 @@ ticks = (np.abs(((ang / (2 * math.pi) * 36) % 1) - 0.5) < 0.12) & (r > 0.79) & (
 glyph = ((np.abs(((ang / (2 * math.pi) * 12 + 0.25) % 1) - 0.5) < 0.05) & (r > 0.8) & (r < 0.89))
 core = np.maximum(core, (ticks | glyph).astype(float) * 0.9)
 glow = np.maximum(blur(core, 5) * 1.8, core * 0.7)
-save('fx_rune_core', core * 0.95)
-save('fx_rune_glow', np.clip(glow, 0, 1) * 0.85)
+save('fx_rune_core', core * 0.8)
+save('fx_rune_glow', np.clip(glow, 0, 1) * 0.55)
 
 # ---- vortex: spiral arms fading out
 arms = 3
