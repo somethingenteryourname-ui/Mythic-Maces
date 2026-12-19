@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:nether_star",
+    "C": "mythicmaces:crystal_mace",
+    "F": "mythicmaces:frostbite_mace",
+    "B": "minecraft:beacon",
+    "O": "mythicmaces:solar_mace",
+    "T": "mythicmaces:tidal_mace",
+    "N": "minecraft:netherite_ingot"
+  },
+  "pattern": [
+    "SCS",
+    "FBO",
+    "NTN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:prismatic_mace"
+  }
+}

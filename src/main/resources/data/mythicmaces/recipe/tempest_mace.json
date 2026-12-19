@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:breeze_rod",
+    "B": "minecraft:phantom_membrane",
+    "M": "minecraft:mace"
+  },
+  "pattern": [
+    "ABA",
+    "BMB",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:tempest_mace"
+  }
+}

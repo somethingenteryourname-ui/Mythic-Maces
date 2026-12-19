@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "K": "minecraft:wither_skeleton_skull",
+    "S": "minecraft:soul_sand",
+    "B": "minecraft:coal_block",
+    "M": "minecraft:mace"
+  },
+  "pattern": [
+    "SKS",
+    "BMB",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:wither_mace"
+  }
+}

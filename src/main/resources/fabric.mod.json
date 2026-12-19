@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "mythicmaces",
+  "version": "${version}",
+  "name": "Mythic Maces",
+  "description": "Craft a Mace Buff and 20 special maces, each with its own smash ability and right-click ability. Fuse special maces with very expensive materials into overpowered maces with huge, colorful, dramatic abilities and ultimates.",
+  "authors": [
+    "Vorinity_"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mythicmaces/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.mythicmaces.MythicMaces"
+    ],
+    "client": [
+      "dev.mythicmaces.client.MythicMacesClient"
+    ],
+    "fabric-client-gametest": [
+      "dev.mythicmaces.client.test.MaceFxGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "mythicmaces.mixins.json"
+  ]
+}

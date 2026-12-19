@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "D": "minecraft:dragon_head",
+    "S": "minecraft:nether_star",
+    "A": "mythicmaces:bloodlust_mace",
+    "B": "mythicmaces:venom_mace",
+    "R": "minecraft:dragon_breath"
+  },
+  "pattern": [
+    "NDN",
+    "ASB",
+    "NRN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:dragonheart_mace"
+  }
+}

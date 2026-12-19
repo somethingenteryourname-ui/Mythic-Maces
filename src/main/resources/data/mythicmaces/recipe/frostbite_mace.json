@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:blue_ice",
+    "B": "minecraft:packed_ice",
+    "M": "minecraft:mace"
+  },
+  "pattern": [
+    "ABA",
+    "BMB",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:frostbite_mace"
+  }
+}

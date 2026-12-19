@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "mythicmaces:frostbite_mace",
+    "mythicmaces:inferno_mace",
+    "mythicmaces:thunder_mace",
+    "mythicmaces:tempest_mace",
+    "mythicmaces:void_mace",
+    "mythicmaces:venom_mace",
+    "mythicmaces:earthshaker_mace",
+    "mythicmaces:gravity_mace",
+    "mythicmaces:tidal_mace",
+    "mythicmaces:echo_mace",
+    "mythicmaces:crystal_mace",
+    "mythicmaces:springslime_mace",
+    "mythicmaces:wither_mace",
+    "mythicmaces:solar_mace",
+    "mythicmaces:bloodlust_mace",
+    "mythicmaces:starfall_mace",
+    "mythicmaces:thunderlord_mace",
+    "mythicmaces:singularity_mace",
+    "mythicmaces:dragonheart_mace",
+    "mythicmaces:prismatic_mace"
+  ]
+}

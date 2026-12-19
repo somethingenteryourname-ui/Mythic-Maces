@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "R": "minecraft:breeze_rod",
+    "D": "minecraft:diamond",
+    "C": "minecraft:netherite_scrap"
+  },
+  "pattern": [
+    "RDR",
+    "DCD",
+    "RDR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:mace_buff"
+  }
+}

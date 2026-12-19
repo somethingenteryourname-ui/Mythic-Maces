@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:gold_block",
+    "B": "minecraft:glowstone",
+    "M": "minecraft:mace"
+  },
+  "pattern": [
+    "ABA",
+    "BMB",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:solar_mace"
+  }
+}

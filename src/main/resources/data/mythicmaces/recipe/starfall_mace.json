@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "S": "minecraft:nether_star",
+    "A": "mythicmaces:inferno_mace",
+    "B": "mythicmaces:earthshaker_mace",
+    "X": "minecraft:ancient_debris"
+  },
+  "pattern": [
+    "NSN",
+    "AXB",
+    "NXN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:starfall_mace"
+  }
+}

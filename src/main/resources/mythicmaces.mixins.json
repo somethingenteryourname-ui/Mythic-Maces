@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.mythicmaces.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockDisplayInvoker",
+    "DisplayEntityInvoker",
+    "ItemDisplayInvoker"
+  ],
+  "client": [
+    "BipedModelMixin",
+    "CameraMixin",
+    "HeldItemRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

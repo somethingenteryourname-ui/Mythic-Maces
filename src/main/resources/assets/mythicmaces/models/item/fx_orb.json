@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "orb": "mythicmaces:item/fx_orb",
+    "particle": "mythicmaces:item/fx_orb"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8.0
+      ],
+      "to": [
+        16,
+        16,
+        8.0
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": "#orb",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#orb",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:ender_eye",
+    "B": "minecraft:crying_obsidian",
+    "M": "minecraft:mace"
+  },
+  "pattern": [
+    "ABA",
+    "BMB",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mythicmaces:void_mace"
+  }
+}
