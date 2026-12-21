@@ -157,4 +157,17 @@ public enum MaceType {
         MaceType[] all = values();
         return i >= 0 && i < all.length ? all[i] : null;
     }
+
+    /** The mace's colour, lifted when it is too dark and grey to read on dark backgrounds (tooltips, the HUD). */
+    public int textColor() {
+        int r = (color >> 16) & 255, g = (color >> 8) & 255, b = color & 255;
+        double lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
+        int spread = Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b));
+        if (lum >= 0.4 || spread > 60) return color;
+        double k = 0.45;
+        r += (int) ((255 - r) * k);
+        g += (int) ((255 - g) * k);
+        b += (int) ((255 - b) * k);
+        return (r << 16) | (g << 8) | b;
+    }
 }

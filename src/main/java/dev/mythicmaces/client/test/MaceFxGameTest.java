@@ -130,10 +130,13 @@ public class MaceFxGameTest implements FabricClientGameTest {
     private static void stage(ClientGameTestContext ctx, TestSingleplayerContext sp, int x, Item mace, int husks, float pitch) {
         clean(sp);
         place(sp, x, 0, pitch);
+        // the client may not have moved yet when the first check runs, so check again after a few ticks
+        ctx.waitTicks(3);
         sp.getClientWorld().waitForChunksRender();
         give(sp, mace);
         if (husks > 0) husks(sp, husks, 7);
         ctx.waitTicks(6);
+        sp.getClientWorld().waitForChunksRender();
     }
 
     /** Fly up behind the spot to look down at what happened. */
@@ -270,7 +273,7 @@ public class MaceFxGameTest implements FabricClientGameTest {
                 new Film(ctx, tag + "_smash").at(3, Cam.BACK).at(9, Cam.NEAR).at(20, Cam.NEAR);
                 ctx.waitTicks(t.mythic() ? 40 : 22);
 
-                stage(ctx, sp, x += 160, mace, 4, 4);
+                stage(ctx, sp, x += 160, mace, 4, 9);
                 cam(ctx, Cam.FIRST);
                 ctx.waitTicks(1);
                 use(sp, t, false);
@@ -278,12 +281,15 @@ public class MaceFxGameTest implements FabricClientGameTest {
                 ctx.waitTicks(20);
 
                 if (t.hasUltimate()) {
-                    stage(ctx, sp, x += 160, mace, 6, 0);
+                    stage(ctx, sp, x += 160, mace, 6, 10);
                     cam(ctx, Cam.BACK);
                     ctx.waitTicks(1);
                     use(sp, t, true);
                     int end = t == MaceType.STARFALL ? 76 : t == MaceType.SINGULARITY ? 84 : t == MaceType.PRISMATIC ? 56 : t == MaceType.DRAGONHEART ? 40 : 38;
-                    Film f = new Film(ctx, tag + "_ult").at(12, Cam.BACK).at(end - 8, Cam.FAR).at(end + 2, Cam.FAR).at(end + 12, Cam.FAR);
+                    Film f = new Film(ctx, tag + "_ult").at(12, Cam.BACK);
+                    // Dragon Dive goes where you look, so look down at the husks before it dives
+                    if (t == MaceType.DRAGONHEART) ctx.runOnClient(mc -> mc.player.setPitch(72f));
+                    f.at(end - 8, Cam.FAR).at(end + 2, Cam.FAR).at(end + 12, Cam.FAR);
                     if (t == MaceType.DRAGONHEART) f.at(60, Cam.FAR).at(70, Cam.FAR);
                     overview(ctx, sp, x, 20, 16, tag + "_ult_overview");
                     ctx.waitTicks(30);

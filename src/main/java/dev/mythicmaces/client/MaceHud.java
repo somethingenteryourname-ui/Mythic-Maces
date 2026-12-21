@@ -61,7 +61,7 @@ public final class MaceHud {
             y = 4;
         }
         w = Math.min(w, sw - x - 4);
-        int col = 0xFF000000 | t.color;
+        int col = 0xFF000000 | t.textColor();
         ctx.fill(x - 2, y - 2, x + w, y + rows * rowH, 0x88000000);
         ctx.fill(x - 2, y - 2, x, y + rows * rowH, col);
         // the mace's name and its smash ability

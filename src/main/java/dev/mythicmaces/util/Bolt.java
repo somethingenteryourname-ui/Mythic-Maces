@@ -41,6 +41,10 @@ public final class Bolt {
     private DisplayEntity visual;
     private boolean blockVisual;
     private float visualScale = 0.5f;
+    /** The visual stays tiny until the bolt is this far from the shooter's eyes, so it never fills their screen. */
+    private static final double REVEAL = 2.4;
+    private final Vec3d shooterEye;
+    private boolean revealed;
     private Consumer<Vec3d> trail;
     private BiConsumer<Bolt, LivingEntity> onEntity;
     private Consumer<Vec3d> onEnd;
@@ -52,6 +56,12 @@ public final class Bolt {
         this.c = c;
         this.pos = from;
         this.vel = vel;
+        this.shooterEye = c.eye();
+        this.revealed = from.squaredDistanceTo(shooterEye) > REVEAL * REVEAL;
+    }
+
+    private float startScale(float scale) {
+        return revealed ? scale : 0.01f;
     }
 
     public static Bolt of(Ctx c, Vec3d from, Vec3d vel) {
@@ -62,21 +72,21 @@ public final class Bolt {
 
     /** Looks like a glowing sprite (faces the camera). */
     public Bolt sprite(Vfx.Sprite s, int color, float scale) {
-        visual = Vfx.glow(c.w(), pos, s, color, scale, life + 4);
+        visual = Vfx.glow(c.w(), pos, s, color, startScale(scale), life + 4);
         visualScale = scale;
         return this;
     }
 
     /** Looks like an item (skull, fire charge...). */
     public Bolt item(ItemStack stack, float scale) {
-        visual = Vfx.item(c.w(), pos, stack, scale, life + 4);
+        visual = Vfx.item(c.w(), pos, stack, startScale(scale), life + 4);
         visualScale = scale;
         return this;
     }
 
     /** Looks like a block (ice, slime...). */
     public Bolt block(BlockState state, float scale) {
-        visual = Vfx.block(c.w(), pos, state, scale, life + 4);
+        visual = Vfx.block(c.w(), pos, state, startScale(scale), life + 4);
         blockVisual = true;
         visualScale = scale;
         return this;
@@ -207,11 +217,14 @@ public final class Bolt {
     private void move() {
         if (visual == null || visual.isRemoved()) return;
         Vfx.moveTo(visual, pos);
-        if (spin != 0) {
-            angle += spin;
+        boolean reveal = !revealed && pos.squaredDistanceTo(shooterEye) > REVEAL * REVEAL;
+        if (reveal) revealed = true;
+        if (spin != 0) angle += spin;
+        if (spin != 0 || reveal) {
+            float s = revealed ? visualScale : 0.01f;
             Quaternionf rot = new Quaternionf().rotationXYZ(angle * 0.7f, angle, angle * 0.4f);
-            if (blockVisual) Vfx.blockTo(visual, visualScale, rot, 1);
-            else Vfx.scaleTo(visual, new org.joml.Vector3f(visualScale), rot, 1);
+            if (blockVisual) Vfx.blockTo(visual, s, rot, reveal ? 2 : 1);
+            else Vfx.scaleTo(visual, new org.joml.Vector3f(s), rot, reveal ? 2 : 1);
         }
     }
 

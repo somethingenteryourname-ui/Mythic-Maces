@@ -68,7 +68,7 @@ public class SpecialMaceItem extends MaceItem {
             }
             return out.formatted(Formatting.BOLD);
         }
-        MutableText t = base.copy().withColor(type.color);
+        MutableText t = base.copy().withColor(type.textColor());
         return type.mythic() ? t.formatted(Formatting.BOLD) : t;
     }
 
